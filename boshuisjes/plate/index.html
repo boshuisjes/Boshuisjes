@@ -93,13 +93,16 @@ textarea{width:100%;font:inherit;color:var(--fg);background:var(--card);border:1
 
  <fieldset>
   <legend data-i="lgStay"></legend>
+  <div id="summary" class="note" hidden><strong id="sumMain"></strong><br><span id="sumSub"></span><p class="hint" style="margin:6px 0 0" data-i="sumNote"></p></div>
+  <div id="stayfields">
   <div class="f"><label for="cottage" data-i="cottage"></label>
    <select id="cottage" name="cottage" required><option value="A06 Boshuisje">Boshuisje (A06)</option><option value="A04 Chez Michel">Boshuisje Chez Michel (A04)</option></select></div>
-  <div class="f"><label for="name"><span data-i="name"></span> <span class="req">*</span></label><input id="name" name="name" required autocomplete="name"></div>
   <div class="f"><label for="source" data-i="source"></label>
    <select id="source" name="booked_via"><option value="Booking.com">Booking.com</option><option value="Airbnb">Airbnb</option><option value="VRBO">VRBO</option><option value="Direct" data-i="direct"></option></select></div>
   <div class="row"><div class="f"><label for="arr"><span data-i="arr"></span> <span class="req">*</span></label><input id="arr" name="arrival" type="date" required></div>
   <div class="f"><label for="dep"><span data-i="dep"></span> <span class="req">*</span></label><input id="dep" name="departure" type="date" required></div></div>
+  </div>
+  <div class="f"><label for="name"><span data-i="name"></span> <span class="req">*</span></label><input id="name" name="name" required autocomplete="name"></div>
   <p class="err" id="e-dates" hidden></p>
  </fieldset>
 
@@ -120,7 +123,7 @@ textarea{width:100%;font:inherit;color:var(--fg);background:var(--card);border:1
 
  <fieldset>
   <legend data-i="lgBeds"></legend>
-  <div class="f"><label for="guests" data-i="guests"></label><select id="guests" name="guests"><option>1</option><option selected>2</option><option>3</option><option>4</option></select></div>
+  <div class="f" id="guestsf"><label for="guests" data-i="guests"></label><select id="guests" name="guests"><option>1</option><option selected>2</option><option>3</option><option>4</option></select></div>
   <div class="opts" id="beds"></div>
   <label class="opt" style="margin-top:8px"><input type="checkbox" name="travel_cot" value="yes" id="cot"><span data-i="cot"></span></label>
   <p class="hint" id="cotnote" hidden data-i="cotNote"></p>
@@ -160,7 +163,7 @@ en:{h1:"Before you arrive",sub:"Two minutes, and everything is ready for you",
 intro:"The barrier at Recreatiepark De Wielerbaan opens by number plate. We register your car with the park office, which is open Monday to Saturday, 8:00–17:00, and closed on Sunday. Please fill this in as soon as possible.",
 dlH:"Please send this as soon as possible",dl:"At the latest by {d}. After that we cannot guarantee the barrier will open for you.",
 lateH:"Your arrival is very close",late:"The park office may not be able to register your car in time. Please send the form now, then WhatsApp Christopher on +31 6 4944 3739 so we can try to arrange it.",
-lgStay:"Your stay",cottage:"Cottage",name:"Name on the booking",source:"Booked via",direct:"Directly with us",arr:"Arrival",dep:"Departure",
+lgStay:"Your stay",sumNote:"Taken from your booking. Something not right? Tell us under \u201cAnything else\u201d below.",gW:["guest","guests"],cottage:"Cottage",name:"Name on the booking",source:"Booked via",direct:"Directly with us",arr:"Arrival",dep:"Departure",
 eDates:"Please check the dates: departure must be after arrival, and arrival cannot be in the past.",
 lgCar:"Your car",carWhy:"Only registered cars can pass the barrier. Without registration you park outside and walk from the entrance to the cottage with your luggage.",carYes:"We come by car",carNo:"We do not come by car",plate:"Number plate",country:"Country of registration",countryOther:"Which country?",oneCar:"Each cottage has parking for one car, so we register one number plate.",
 lgBeds:"Beds",guests:"Number of guests",cot:"We would like a travel cot",cotNote:"The travel cot fits only in the double-bed room. Please bring your own cot linen and pillow; we have a spare blanket and fitted sheet if needed.",
@@ -176,7 +179,7 @@ nl:{h1:"Voor uw aankomst",sub:"Twee minuten, en alles staat voor u klaar",
 intro:"De slagboom van Recreatiepark De Wielerbaan opent op kenteken. Wij melden uw auto aan bij het parkkantoor. Dat is open van maandag tot en met zaterdag van 8.00 tot 17.00 uur en op zondag gesloten. Vul dit formulier daarom zo snel mogelijk in.",
 dlH:"Stuur dit zo snel mogelijk in",dl:"Uiterlijk {d}. Daarna kunnen wij niet garanderen dat de slagboom voor u opengaat.",
 lateH:"Uw aankomst is heel dichtbij",late:"Het parkkantoor kan uw auto mogelijk niet meer op tijd aanmelden. Stuur het formulier nu in en stuur Christopher daarna een WhatsApp op +31 6 4944 3739, dan proberen we het te regelen.",
-lgStay:"Uw verblijf",cottage:"Huisje",name:"Naam op de boeking",source:"Geboekt via",direct:"Rechtstreeks bij ons",arr:"Aankomst",dep:"Vertrek",
+lgStay:"Uw verblijf",sumNote:"Overgenomen uit uw boeking. Klopt er iets niet? Laat het ons hieronder weten bij \u201cIs er nog iets\u201d.",gW:["gast","gasten"],cottage:"Huisje",name:"Naam op de boeking",source:"Geboekt via",direct:"Rechtstreeks bij ons",arr:"Aankomst",dep:"Vertrek",
 eDates:"Controleer de datums: vertrek moet na aankomst zijn, en aankomst kan niet in het verleden liggen.",
 lgCar:"Uw auto",carWhy:"Alleen aangemelde auto's kunnen door de slagboom. Zonder aanmelding parkeert u buiten het park en loopt u met bagage van de ingang naar het huisje.",carYes:"We komen met de auto",carNo:"We komen niet met de auto",plate:"Kenteken",country:"Land van registratie",countryOther:"Welk land?",oneCar:"Bij elk huisje is parkeerplaats voor één auto, dus wij melden één kenteken aan.",
 lgBeds:"Bedden",guests:"Aantal gasten",cot:"We willen graag een campingbedje",cotNote:"Het campingbedje past alleen in de slaapkamer met het tweepersoonsbed. Neem zelf beddengoed en een kussentje mee; een extra deken en hoeslaken hebben we zo nodig.",
@@ -192,7 +195,7 @@ de:{h1:"Vor Ihrer Anreise",sub:"Zwei Minuten, und alles ist für Sie vorbereitet
 intro:"Die Schranke von Recreatiepark De Wielerbaan öffnet per Kennzeichen. Wir melden Ihr Auto beim Parkbüro an. Es ist Montag bis Samstag von 8:00 bis 17:00 Uhr geöffnet und sonntags geschlossen. Bitte füllen Sie dieses Formular so bald wie möglich aus.",
 dlH:"Bitte so bald wie möglich senden",dl:"Spätestens {d}. Danach können wir nicht garantieren, dass sich die Schranke für Sie öffnet.",
 lateH:"Ihre Anreise ist sehr bald",late:"Das Parkbüro kann Ihr Auto eventuell nicht mehr rechtzeitig anmelden. Senden Sie das Formular jetzt und schreiben Sie Christopher danach per WhatsApp an +31 6 4944 3739, damit wir es noch regeln können.",
-lgStay:"Ihr Aufenthalt",cottage:"Ferienhaus",name:"Name auf der Buchung",source:"Gebucht über",direct:"Direkt bei uns",arr:"Anreise",dep:"Abreise",
+lgStay:"Ihr Aufenthalt",sumNote:"Aus Ihrer Buchung übernommen. Stimmt etwas nicht? Schreiben Sie es uns unten unter \u201eGibt es noch etwas\u201c.",gW:["Gast","Gäste"],cottage:"Ferienhaus",name:"Name auf der Buchung",source:"Gebucht über",direct:"Direkt bei uns",arr:"Anreise",dep:"Abreise",
 eDates:"Bitte prüfen Sie die Daten: Die Abreise muss nach der Anreise liegen, und die Anreise darf nicht in der Vergangenheit liegen.",
 lgCar:"Ihr Auto",carWhy:"Nur angemeldete Autos kommen durch die Schranke. Ohne Anmeldung parken Sie außerhalb und gehen mit Gepäck vom Eingang zum Ferienhaus.",carYes:"Wir kommen mit dem Auto",carNo:"Wir kommen nicht mit dem Auto",plate:"Kennzeichen",country:"Zulassungsland",countryOther:"Welches Land?",oneCar:"Jedes Ferienhaus hat einen Parkplatz für ein Auto, daher melden wir ein Kennzeichen an.",
 lgBeds:"Betten",guests:"Anzahl Gäste",cot:"Wir möchten gern ein Reisebett",cotNote:"Das Reisebett passt nur in das Schlafzimmer mit dem Doppelbett. Bitte bringen Sie eigene Bettwäsche und ein Kissen mit; eine Extradecke und ein Spannbettlaken sind bei Bedarf vorhanden.",
@@ -223,6 +226,13 @@ if(P.get("r"))$("ref").value=P.get("r");
 if(P.get("n"))$("name").value=P.get("n");
 var a=parseD(P.get("a")),d=parseD(P.get("d"));if(a)$("arr").value=iso(a);if(d)$("dep").value=iso(d);
 var g=parseInt(P.get("g"));if(g>=1&&g<=4)$("guests").value=String(g);
+// --- booking details from the link: show them as one fixed summary line
+var LOCK=!!(P.get("c")&&a&&d&&d>a);
+if(LOCK){$("stayfields").hidden=true;if(!s){var o0=document.createElement("option");o0.value="";$("source").appendChild(o0);$("source").value=""}$("summary").hidden=false;if(g>=1&&g<=4)$("guestsf").hidden=true}
+function sday(x){try{return x.toLocaleDateString({en:"en-GB",nl:"nl-NL",de:"de-DE"}[lang],{weekday:"short",day:"numeric",month:"short"})}catch(e){return x.getDate()+"-"+(x.getMonth()+1)}}
+function renderSummary(){if(!LOCK)return;var t=T[lang],A=parseD($("arr").value),D=parseD($("dep").value),n=+$("guests").value;
+ $("sumMain").textContent=$("cottage").options[$("cottage").selectedIndex].text.replace(/\s*\(A0\d\)/,"");
+ $("sumSub").textContent=sday(A)+" \u2013 "+sday(D)+" "+D.getFullYear()+(g>=1&&g<=4?" \u00b7 "+n+" "+t.gW[n==1?0:1]:"")}
 // --- country list
 (function(){var o=document.createElement("option");o.value="";o.textContent="—";$("country").appendChild(o)})();
 COUNTRIES.forEach(function(x){var o=document.createElement("option");o.value=x[1];o.textContent=x[1];$("country").appendChild(o)});
@@ -231,7 +241,7 @@ function setLang(l){lang=l;try{localStorage.setItem("g-lang",l)}catch(e){}
  document.documentElement.lang=l;$("langf").value=l;var t=T[l];
  document.querySelectorAll("[data-i]").forEach(function(el){var v=t[el.getAttribute("data-i")];if(typeof v=="string")el.textContent=v});
  document.querySelectorAll(".lang button").forEach(function(b){b.setAttribute("aria-pressed",b.getAttribute("data-l")==l)});
- document.title=t.h1+" · Boshuisjes";renderBeds();renderDeadline()}
+ document.title=t.h1+" · Boshuisjes";renderBeds();renderDeadline();renderSummary()}
 document.querySelectorAll(".lang button").forEach(function(b){b.onclick=function(){setLang(b.getAttribute("data-l"))}});
 // --- beds
 function renderBeds(){var n=$("guests").value,box=$("beds"),cur=(box.querySelector("input:checked")||{}).dataset;var idx=cur?cur.idx:"0";box.innerHTML="";
