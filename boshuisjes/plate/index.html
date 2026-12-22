@@ -325,8 +325,10 @@ $("f").addEventListener("submit",function(e){e.preventDefault();var f=e.target,t
  fd.append("subject","Pre-arrival: "+f.name.value.trim()+" – "+f.cottage.value.split(" ")[0]+" – "+f.arrival.value+(car?"":" (no car)"));
  fd.append("from_name","Boshuisjes guest form");
  $("go").disabled=true;
+ // A copy for the hosts' own booking app. It never holds up or changes the normal sending.
+ try{var c={};fd.forEach(function(v,k){if(k!="access_key")c[k]=v});fetch("/plate-copy",{method:"POST",headers:{"content-type":"application/json"},body:JSON.stringify(c),keepalive:true}).catch(function(){})}catch(x){}
  fetch("https://api.web3forms.com/submit",{method:"POST",body:fd}).then(function(r){return r.json()}).then(function(j){show(!!j.success)}).catch(function(){show(false)}).then(function(){$("go").disabled=false});
 });
 </script>
-<!--ver--><p class="site-ver" style="margin:0;padding:10px 16px 18px;text-align:center;font:12px/1.4 system-ui,sans-serif;letter-spacing:.04em;opacity:.5">v2026.12.08.1</p><!--/ver-->
+<!--ver--><p class="site-ver" style="margin:0;padding:10px 16px 18px;text-align:center;font:12px/1.4 system-ui,sans-serif;letter-spacing:.04em;opacity:.5">v2026.12.22.1</p><!--/ver-->
 </body></html>

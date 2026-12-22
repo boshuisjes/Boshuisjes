@@ -1,0 +1,247 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<title>Boshuisjes desk</title>
+<meta name="robots" content="noindex,nofollow">
+<meta name="referrer" content="same-origin">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#1e2d1f">
+<link rel="manifest" href="/desk/manifest.webmanifest">
+<link rel="icon" href="/desk/icon-192.png">
+<link rel="apple-touch-icon" href="/desk/icon-192.png">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Jost:wght@400;500;600;700&display=swap">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#faf7f2,#141d15);--card:light-dark(#fff,#1e2b20);--ink:light-dark(#1b261c,#f1ece1);--dim:light-dark(#5d665c,#aeb8ab);--line:light-dark(#e2dccf,#33443a);
+--forest:#1e2d1f;--gold:#c8a96e;--a06:light-dark(#2f6b47,#4f9a6c);--a04:light-dark(#96591c,#c98a45);--warn:light-dark(#a8321e,#ff9a85);--warnbg:light-dark(#fbe6df,#472219);--okbg:light-dark(#e3efe5,#253d2b)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}html{height:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:400 16px/1.45 Jost,system-ui,sans-serif;overflow-x:clip;padding-bottom:84px}
+h1,h2,h3,p{margin:0}h2{font-size:22px;font-weight:600;line-height:1.15}h3{font-size:16px;font-weight:600}
+button,input,select,textarea{font:inherit;color:inherit}button{cursor:pointer}
+:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+.w{max-width:1100px;margin:auto;padding:0 16px}.dim{color:var(--dim)}.sm{font-size:14px}[hidden]{display:none!important}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style></head><body>
+<style>
+header{background:var(--forest);color:#f5f0e8;padding:14px 0 18px}
+.top{display:flex;align-items:center;gap:8px}.top h1{font-size:20px;font-weight:600;flex:1}
+.top button{background:none;border:1px solid #f5f0e855;color:inherit;border-radius:10px;height:44px;padding:0 14px}
+#signin{display:inline-block;margin-top:12px;background:var(--gold);color:#1b261c;font-weight:600;padding:12px 22px;border-radius:12px;text-decoration:none}
+#sync{font-size:14px;color:#cfd6c9;margin-top:2px}
+#now{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:14px}
+#now button{display:flex;flex-direction:column;justify-content:flex-start;text-align:left;border:0;border-radius:14px;padding:12px 14px;background:#2c3f2e;color:#f5f0e8;width:100%}
+#now b{display:block;font-size:19px;font-weight:600;line-height:1.2;overflow-wrap:anywhere}#now span{font-size:14px;color:#d3dacd;display:block}
+#now i{font-style:normal;font-size:14px;color:var(--gold);font-weight:600}
+</style>
+<header><div class="w"><div class="top"><h1>Boshuisjes desk</h1><button id="reload" type="button">Refresh</button></div>
+<p id="sync" role="status">Loading your bookings…</p><p><a id="signin" href="/desk/api/login" hidden>Sign in</a></p><div id="now"></div></div></header>
+<style>
+main section{padding:20px 0}
+.day{margin:18px 0 8px;display:flex;gap:8px;align-items:baseline}.day:first-child{margin-top:12px}
+.b{display:block;width:100%;text-align:left;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:13px 14px;margin-bottom:10px}
+.b .r{display:flex;justify-content:space-between;gap:10px;align-items:start}.b .n{font-size:19px;font-weight:600;line-height:1.2;overflow-wrap:anywhere}
+.tag{font-size:14px;font-weight:600;color:#fff;border-radius:7px;padding:2px 9px;white-space:nowrap;flex:none}.A06{background:var(--a06)}.A04{background:var(--a04)}
+:root[data-theme=dark] .tag{color:#0e150f}
+.kind{font-size:14px;font-weight:600}
+.f{display:grid;grid-template-columns:1fr 1fr;gap:7px 12px;margin-top:10px}.f div{font-size:15px;line-height:1.3;overflow-wrap:anywhere}.f small{display:block;font-size:13px;color:var(--dim)}
+.miss{color:var(--warn);font-weight:600}.plate{font-weight:700;letter-spacing:.03em}
+.al{background:var(--warnbg);color:var(--warn);border-radius:12px;padding:11px 14px;margin-top:10px;font-size:15px;width:100%;border:0;text-align:left;display:block}
+.empty{padding:26px 0;color:var(--dim)}
+</style>
+<main class="w">
+<section id="v-today"><div id="alerts"></div><div id="agenda"></div><button class="btn" id="more" type="button">Show the next 60 days</button></section>
+<style>
+.btn{height:46px;border-radius:12px;border:1px solid var(--line);background:var(--card);padding:0 16px;font-weight:500}.btn.p{background:var(--forest);color:#f5f0e8;border-color:var(--forest)}
+:root[data-theme=dark] .btn.p{background:var(--gold);color:#1b261c}
+#tl{overflow-x:auto;margin:14px -16px 0;border-block:1px solid var(--line);background:var(--card)}
+#tlin{position:relative;height:196px}
+.d{position:absolute;top:28px;bottom:0;width:38px;border:0;border-left:1px solid var(--line);background:none;padding:3px 0 0;font-size:14px;line-height:1.15;text-align:center;border-radius:0;display:flex;flex-direction:column;align-items:center;justify-content:flex-start}
+.d small{display:block;font-size:13px;color:var(--dim)}.d.we{background:light-dark(#f3ede1,#26352a)}.d.t{background:var(--gold);color:#1b261c}.d.t small{color:#1b261c}
+.mo{position:absolute;top:0;height:28px;border-left:1px solid var(--line)}.mo span{position:sticky;left:10px;font-weight:600;font-size:15px;padding-left:8px;line-height:28px;white-space:nowrap}
+.bar{position:absolute;height:48px;border:0;border-radius:10px;color:#fff;text-align:left;padding:0 9px;font-size:14px;line-height:1.2;overflow:hidden;white-space:nowrap;z-index:1}
+.bar b{display:block;font-weight:600}.key{display:flex;gap:14px;margin-top:10px;font-size:14px}.key i{display:inline-block;width:14px;height:14px;border-radius:4px;margin-right:6px;vertical-align:-2px}
+.mrow{display:grid;grid-template-columns:86px 1fr;gap:10px;align-items:center;padding:10px 0;border-top:1px solid var(--line)}
+.mb{display:grid;grid-template-columns:36px 1fr 70px;gap:8px;align-items:center;font-size:14px}.mb u{display:block;height:12px;border-radius:4px;background:var(--line);overflow:hidden}.mb u s{display:block;height:100%}
+</style>
+<section id="v-ahead" hidden><div style="display:flex;justify-content:space-between;align-items:center;gap:10px"><h2>Looking forward</h2><button class="btn" id="jump" type="button">Today</button></div>
+<p class="dim sm" style="margin-top:4px">Tap a stay for details.</p>
+<div id="tl"><div id="tlin"></div></div>
+<div class="key"><span><i class="A06"></i>Boshuisje A06</span><span><i class="A04"></i>Chez Michel A04</span></div>
+<h2 style="margin:28px 0 10px">Nights booked per month</h2><div id="months"></div></section>
+<style>
+.bar2{display:flex;gap:8px;margin:12px 0;flex-wrap:wrap}input,select,textarea{width:100%;height:48px;border:1px solid var(--line);border-radius:12px;background:var(--card);padding:0 12px;font-size:16px}textarea{height:84px;padding:10px 12px}
+.bar2 input{flex:1 1 200px}.bar2 select{flex:1 1 140px;width:auto}
+label{font-size:14px;color:var(--dim);display:block}label input,label select,label textarea{margin-top:4px;color:var(--ink)}
+.g{display:grid;grid-template-columns:1fr 1fr;gap:12px}.g .full{grid-column:1/-1}
+</style>
+<section id="v-list" hidden><div style="display:flex;justify-content:space-between;align-items:center;gap:10px"><h2>All bookings</h2></div>
+<div class="bar2"><input id="q" type="search" placeholder="Name, plate, reference" aria-label="Search bookings"><select id="fc" aria-label="Cottage"><option value="">Both cottages</option><option value="A06">Boshuisje A06</option><option value="A04">Chez Michel A04</option></select><select id="fs" aria-label="Show"><option value="up">Current and upcoming</option><option value="miss">Details missing</option><option value="pet">With pets</option><option value="past">Past</option><option value="x">Cancelled</option></select></div>
+<p id="count" class="dim sm" style="margin-bottom:10px"></p><div id="list"></div></section>
+<style>
+.pc{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px;margin-top:14px}
+.av{border-radius:12px;padding:12px 14px;margin-top:10px;background:var(--okbg)}.av.no{background:var(--warnbg)}.av b{font-size:17px}
+.pr{display:grid;grid-template-columns:1fr auto auto;gap:4px 16px;align-items:baseline}.pr>*{padding:9px 0;border-top:1px solid var(--line);margin:0}.pr .h{border:0;font-size:14px;color:var(--dim);padding:0}.pr .v{text-align:right;font-size:19px;font-weight:600;font-variant-numeric:tabular-nums}
+details summary{cursor:pointer;padding:12px 0;font-weight:600;min-height:44px}
+</style>
+<section id="v-price" hidden><h2>Price and availability</h2>
+<div class="g" style="margin-top:14px"><label>Arrival<input id="pin" type="date"></label><label>Departure<input id="pout" type="date"></label>
+<label>Guests<select id="pg"><option>1</option><option selected>2</option><option>3</option><option>4</option></select></label><label>Pets<select id="pp"><option selected>0</option><option>1</option><option>2</option></select></label></div>
+<div id="pav"></div><div class="pc" id="pprice"></div>
+<details><summary>Edit discounts and extras</summary><p class="dim sm">The nightly rates come live from Beds24. These discounts and extras belong to this app: if you change them in Beds24, change them here too.</p>
+<div class="g" id="rules" style="margin:12px 0"></div><button class="btn p" id="savep" type="button">Save</button><p id="pmsg" class="sm" role="status" style="margin-top:8px"></p></details></section>
+</main>
+<style>
+nav{position:fixed;inset:auto 0 0;background:var(--card);border-top:1px solid var(--line);display:grid;grid-template-columns:repeat(4,1fr);z-index:5;padding-bottom:6px}
+nav button{height:62px;border:0;background:none;font-size:14px;font-weight:500;color:var(--dim)}nav svg{display:block;margin:0 auto 3px;width:24px;height:24px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+body.helper nav{grid-template-columns:repeat(3,1fr)}body.helper nav [data-v=price],body.helper #fs option[value=pet]~*{display:none}
+nav button[aria-current=page]{color:var(--ink);font-weight:600;box-shadow:inset 0 3px var(--gold)}
+dialog{border:0;padding:0;background:var(--bg);color:var(--ink);width:min(620px,100%);max-width:100%;max-height:92%;margin:auto auto 0;border-radius:20px 20px 0 0;overflow-y:auto}dialog::backdrop{background:#0b120cb0}
+@media(min-width:700px){dialog{margin:auto;border-radius:20px}}
+.dh{position:sticky;top:0;background:var(--forest);color:#f5f0e8;padding:14px 16px;display:flex;gap:10px;align-items:center;z-index:2}.dh h2{flex:1;overflow-wrap:anywhere}.dh button{width:44px;height:44px;border:0;border-radius:12px;background:#2c3f2e;color:inherit;font-size:22px}
+.db{padding:16px}.acts{display:flex;gap:8px;flex-wrap:wrap;margin:16px 0}
+.ck{display:flex;align-items:center;gap:12px;font-size:16px;color:var(--ink);min-height:46px;border-top:1px solid var(--line)}.ck input{width:24px;height:24px;margin:0;accent-color:var(--a06);flex:none}
+pre{white-space:pre-wrap;overflow-wrap:anywhere;font:14px/1.5 Jost,sans-serif;color:var(--dim);margin:8px 0 0}
+</style>
+<nav aria-label="Views">
+<button data-v="today" type="button"><svg viewBox="0 0 24 24"><path d="M4 11 12 4l8 7v9h-5v-6H9v6H4z"/></svg>Today</button>
+<button data-v="ahead" type="button"><svg viewBox="0 0 24 24"><path d="M3 5h18v16H3zM3 10h18M8 3v4M16 3v4M7 14h6M11 17h6"/></svg>Ahead</button>
+<button data-v="list" type="button"><svg viewBox="0 0 24 24"><path d="M8 6h13M8 12h13M8 18h13M3.5 6h.1M3.5 12h.1M3.5 18h.1"/></svg>Bookings</button>
+<button data-v="price" type="button"><svg viewBox="0 0 24 24"><path d="M18 6.500a7 7 0 1 0 0 11M3.500 10.500h9M3.500 13.500h8"/></svg>Price</button></nav>
+<dialog id="dlg" aria-labelledby="dt"><div class="dh"><h2 id="dt"></h2><button id="dx" type="button" aria-label="Close">×</button></div><div class="db" id="dbody"></div></dialog>
+<dialog id="ed" aria-labelledby="et"><div class="dh"><h2 id="et"></h2><button id="ex" type="button" aria-label="Close">×</button></div><form class="db" id="ef">
+<div class="g"><label>Number plate<input id="e-plate" autocapitalize="characters" autocomplete="off"></label><label>Plate country<input id="e-country"></label>
+<label class="full">Bed preference<input id="e-beds" list="bl"><datalist id="bl"><option>1 double bed<option>2 single beds<option>1 double bed + 1 single bed<option>3 single beds<option>1 double bed + 2 single beds</datalist></label>
+<label>Pets<select id="e-pets"><option value="">Not known</option><option>0</option><option>1</option><option>2</option></select></label><label>Travel cot<select id="e-crib"><option value="">Not known</option><option>No</option><option>Yes</option></select></label>
+<label>Arrival time<input id="e-arr" placeholder="16:00–18:00"></label><label>Check-out time<input id="e-dep" placeholder="10:00"></label>
+<label class="full">Phone<input id="e-phone" type="tel"></label><label class="full">Your note<textarea id="e-note"></textarea></label></div>
+<p id="emsg" class="sm miss" role="alert" style="margin-top:10px"></p><div class="acts"><button class="btn p">Save</button></div></form></dialog>
+<script>
+{
+const $=i=>document.getElementById(i),esc=s=>String(s??'').replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
+const DAY=864e5,num=s=>{const[a,b,c]=s.split('-').map(Number);return Date.UTC(a,b-1,c)/DAY},str=n=>new Date(n*DAY).toISOString().slice(0,10);
+const today=()=>{const d=new Date();return Date.UTC(d.getFullYear(),d.getMonth(),d.getDate())/DAY};
+const fmt=(n,o)=>new Date(n*DAY).toLocaleDateString('en-GB',{timeZone:'UTC',...o}),dm=n=>fmt(n,{weekday:'short',day:'numeric',month:'short'}),dmy=n=>fmt(n,{weekday:'short',day:'numeric',month:'short',year:'numeric'});
+const eur=v=>'€'+Number(v).toLocaleString('en-GB',{minimumFractionDigits:2,maximumFractionDigits:2}),pl=(n,w)=>n+' '+w+(n===1?'':'s');
+const NAME={A06:'Boshuisje',A04:'Chez Michel'};
+const RULES={n2:27,n3:50,n7:50,nr:57,airbnb:1.15,booking:1.25,clean:60,extra:30,pet:14,petcap:70};
+const RL={n2:'2 nights, % off',n3:'3–6 nights, % off',n7:'7+ nights, % off',nr:'Non-refundable 3+, % off',airbnb:'Airbnb multiplier',booking:'Booking.com multiplier',clean:'Airbnb cleaning €',extra:'Guest 3 and 4, € a night',pet:'Pet, € a night',petcap:'Pet maximum €'};
+let cal=[],rules={...RULES},days={A06:[],A04:[]},role='owner',view='today',span=14,loaded=false,cur=null,edit=null,stamp=0,stale=false;
+
+// Order of trust: what we typed in ourselves, then the guest's form, then Beds24.
+const BEDS={'One double bed and two single beds':'1 double bed + 2 single beds'};
+function parse(b){const f=b.form||{},o=Object.fromEntries(Object.entries(b.saved||{}).filter(([,v])=>v!==''));
+ const t=b.text||'';const dog=/\b(dog|hond|huisdier|pet)\b/i.test(t)&&!/\bno pets?\b/i.test(t);
+ return{plate:'',beds:'',pets:'',arr:'',phone:'',...b,in:num(b.in),out:num(b.out),...Object.fromEntries(Object.entries({plate:f.plate,country:f.country,beds:BEDS[f.beds]||f.beds,pets:f.pets,arr:f.arr,crib:f.crib,phone:f.phone}).filter(([,v])=>v)),byfoot:!!f.nocar,formnote:f.note||'',maybe:dog,...o}}
+const all=()=>[...cal].sort((a,b)=>a.in-b.in||a.cot.localeCompare(b.cot));
+const live=()=>all().filter(b=>!b.x),stays=()=>live().filter(b=>b.channel!=='Blocked');
+const petFee=b=>Math.min(rules.petcap,rules.pet*Number(b.pets||0)*(b.out-b.in));
+function missing(b){const o=[];if(b.channel==='Blocked')return o;if(role==='owner'&&!b.plate&&!b.byfoot)o.push('number plate');if(!b.beds&&b.n!==1)o.push('beds');if(b.pets==='')o.push(b.maybe?'pets (the booking mentions one)':'pets');if(role==='owner'&&Number(b.pets)&&!b.petpaid&&b.channel!=='Airbnb')o.push('pet fee '+eur(petFee(b)));return o}
+const free=(c,a,z)=>!live().some(b=>b.cot===c&&b.in<z&&b.out>a);
+
+function fields(b){const f=[role==='owner'&&['Plate',b.plate?`<span class="plate">${esc(b.plate)}</span>${b.country?' '+esc(b.country):''}`:b.byfoot?'No car':'<span class="miss">Missing</span>'],
+ ['Beds',b.beds?esc(b.beds):b.n===1?'1 guest':'<span class="miss">Ask</span>'],
+ ['Pets',b.pets===''?'Not known':Number(b.pets)?`${pl(Number(b.pets),'pet')}${role!=='owner'?'':b.petpaid?', paid':b.channel==='Airbnb'?', via Airbnb':`, <span class="miss">${eur(petFee(b))} open</span>`}`:'None'],
+ ['Arrives',b.arr?esc(b.arr):'From 16:00']].filter(Boolean);return'<div class="f">'+f.map(([a,v])=>`<div><small>${a}</small>${v}</div>`).join('')+'</div>'}
+const guests=b=>b.channel==='Blocked'?'Blocked':(b.n?pl(b.n,'guest'):'Guests not known');
+function card(b,kind,full=true){return`<button class="b" type="button" data-id="${esc(b.id)}"><div class="r"><div>${kind?`<div class="kind">${kind}</div>`:''}<div class="n">${esc(b.name)}</div></div><span class="tag ${b.cot}">${NAME[b.cot]}</span></div>
+<div class="dim sm">${dm(b.in)} – ${dm(b.out)} · ${pl(b.out-b.in,'night')} · ${guests(b)}${b.channel?' · '+esc(b.channel):''}</div>${full?fields(b):''}${b.note?`<div class="sm" style="margin-top:8px">${esc(b.note)}</div>`:''}</button>`}
+
+function drawNow(){const t=today(),L=stays();$('now').innerHTML=['A06','A04'].map(c=>{const h=L.find(b=>b.cot===c&&b.in<=t&&b.out>t),out=L.find(b=>b.cot===c&&b.out===t),nx=L.find(b=>b.cot===c&&b.in>t);
+ const b=h||nx;return`<button type="button" ${b?`data-id="${esc(b.id)}"`:''}><i>${NAME[c]} ${c}</i><b>${h?esc(h.name):loaded?'Empty':'…'}</b><span>${h?(h.in===t?'Arrives today, ':'')+'leaves '+dm(h.out):out?'Check-out today':''}</span><span>${nx?'Next: '+dm(nx.in):''}</span></button>`}).join('')}
+
+function drawToday(){const t=today(),L=stays(),A=[],conf=[];
+ const V=live();for(const b of V)for(const c of V)if(b.id<c.id&&b.cot===c.cot&&b.in<c.out&&c.in<b.out&&b.out>t)conf.push([b,c]);
+ for(const[b,c]of conf)A.push(`<button type="button" class="al" data-id="${esc(b.id)}"><b>Double booking at ${NAME[b.cot]}:</b> ${esc(b.name)} and ${esc(c.name)} overlap around ${dm(Math.max(b.in,c.in))}.</button>`);
+ for(const b of L){const m=missing(b);if(m.length&&b.in>=t&&b.in-t<=14)A.push(`<button type="button" class="al" data-id="${esc(b.id)}"><b>${esc(b.name)}</b> arrives ${dm(b.in)}. Still needed: ${esc(m.join(', '))}.</button>`)}
+ $('alerts').innerHTML=A.join('');
+ const ev=[];for(const b of L){if(b.in>=t&&b.in<=t+span)ev.push([b.in,1,b]);if(b.out>=t&&b.out<=t+span)ev.push([b.out,0,b])}
+ ev.sort((a,b)=>a[0]-b[0]||a[1]-b[1]);let last=-1,h='';
+ for(const[d,k,b]of ev){if(d!==last){h+=`<div class="day"><h2>${d===t?'Today':d===t+1?'Tomorrow':fmt(d,{weekday:'long'})}</h2><span class="dim">${fmt(d,{day:'numeric',month:'long'})}</span></div>`;last=d}
+  if(k){const tn=L.some(o=>o.cot===b.cot&&o.out===d);h+=card(b,'Arrival'+(tn?' · same-day turnover':''))}
+  else h+=card(b,'Departure'+(b.dep?' · '+esc(b.dep):''),false)}
+ $('agenda').innerHTML=h||`<p class="empty">${loaded?'No arrivals or departures in this period.':'Your bookings appear here once you are signed in.'}</p>`;$('more').textContent=span===14?'Show the next 60 days':'Show 14 days only'}
+
+const DW=38,BACK=5;let tlFrom=0;
+function drawAhead(){const t=today(),L=live(),end=Math.max(t+120,...L.map(b=>b.out+14)),from=t-BACK;tlFrom=from;let h='';
+ for(let d=from;d<end;d++){const dt=new Date(d*DAY),w=dt.getUTCDay();h+=`<button type="button" tabindex="-1" class="d${w===0||w===6?' we':''}${d===t?' t':''}" data-day="${d}" style="left:${(d-from)*DW}px" aria-label="Price ${dm(d)}"><small>${'SMTWTFS'[w]}</small>${dt.getUTCDate()}</button>`;
+  if(d===from||dt.getUTCDate()===1){const nm=Date.UTC(dt.getUTCFullYear(),dt.getUTCMonth()+1,1)/DAY;h+=`<div class="mo" style="left:${(d-from)*DW}px;width:${(Math.min(nm,end)-d)*DW}px"><span>${fmt(d,{month:'long',year:'numeric'})}</span></div>`}}
+ for(const b of L){if(b.out<=from)continue;const a=Math.max(b.in+.55,from),z=b.out+.45,g=Number(b.pets)?' · pet':'';h+=`<button type="button" class="bar ${b.cot}" data-id="${esc(b.id)}" style="left:${(a-from)*DW}px;width:${(z-a)*DW-3}px;top:${b.cot==='A06'?76:132}px"><b>${esc(b.name.split(' ').pop())}</b>${b.channel==='Blocked'?'Blocked':(b.n||'?')+'p'+g}</button>`}
+ $('tlin').style.width=(end-from)*DW+'px';$('tlin').innerHTML=h;
+ const n=new Date(t*DAY);let mh='';for(let i=0;i<9;i++){const a=Date.UTC(n.getUTCFullYear(),n.getUTCMonth()+i,1)/DAY,z=Date.UTC(n.getUTCFullYear(),n.getUTCMonth()+i+1,1)/DAY;
+  mh+=`<div class="mrow"><b>${fmt(a,{month:'short',year:'numeric'})}</b><div>`+['A06','A04'].map(c=>{const k=stays().filter(b=>b.cot===c).reduce((s,b)=>s+Math.max(0,Math.min(z,b.out)-Math.max(a,b.in)),0);return`<div class="mb"><span>${c}</span><u><s class="${c}" style="width:${Math.min(100,k/(z-a)*100)}%"></s></u><span>${k} of ${z-a}</span></div>`}).join('')+'</div></div>'}
+ $('months').innerHTML=mh}
+
+const row=b=>({Guest:b.name,Cottage:NAME[b.cot]+' '+b.cot,Arrival:dmy(b.in),Departure:dmy(b.out),Guests:b.n||'',Channel:b.channel,Plate:b.plate,Beds:b.beds,Pets:b.pets,Status:b.x?'Cancelled':''});
+function filtered(){const t=today(),q=$('q').value.trim().toLowerCase(),c=$('fc').value,s=$('fs').value;let L=all().filter(b=>(!c||b.cot===c)&&(!q||[b.name,b.plate,b.text,b.note,b.id,b.chref,b.phone].join(' ').toLowerCase().includes(q)));
+ L=L.filter(b=>s==='x'?b.x:!b.x&&(s==='past'?b.out<t:b.out>=t)&&(s!=='miss'||b.in>=t&&missing(b).length)&&(s!=='pet'||Number(b.pets)));return s==='past'?L.reverse():L}
+function drawList(){const L=filtered();$('count').textContent=pl(L.length,'booking');$('list').innerHTML=L.map(b=>card(b,b.x?'Cancelled':'',!b.x&&b.channel!=='Blocked')).join('')||'<p class="empty">Nothing matches. Clear the search or change the filter.</p>'}
+
+const day=(c,d)=>{const s=str(d);return days[c].find(p=>s>=p.from&&s<=p.to)};
+function quote(c,a,z,g,pets){const n=z-a,off=n===1?0:n===2?rules.n2:n<7?rules.n3:rules.n7,nights=[];for(let d=a;d<z;d++)nights.push(day(c,d)?.p);
+ if(nights.some(p=>!p))return null;const base=nights.reduce((s,k)=>s+k,0),ex=n>=3?Math.max(0,g-2)*rules.extra*n:0,pet=Math.min(rules.petcap,rules.pet*pets*n);
+ const f=(o,m,c)=>(base*(1-o/100)+ex)*m+c+pet;return{n,off,ex,pet,nights,rows:[['Direct',1,0],['Airbnb',rules.airbnb,rules.clean],['Booking.com',rules.booking,0]].map(([k,m,c])=>[k,f(off,m,c),n>=3?f(rules.nr,m,c):null])}}
+const OV={blackout:'closed in Beds24',noCheckIn:'no check-in on this day',noCheckOut:'no check-out on this day',noCheckInOrCheckOut:'no check-in or check-out on this day',exception:'has an exception in Beds24'};
+function shut(c,a,z){for(let d=a;d<z;d++){const o=day(c,d)?.o;if(o==='blackout')return'Closed in Beds24 on '+dm(d)}const i=day(c,a)?.o,u=day(c,z)?.o;if(/noCheckIn/.test(i||''))return'No check-in on '+dm(a);if(/noCheckOut|OrCheckOut/.test(u||''))return'No check-out on '+dm(z);return''}
+function drawPrice(){const a=$('pin').value&&num($('pin').value),z=$('pout').value&&num($('pout').value);if(!a||!z||z<=a){$('pav').innerHTML='<div class="av no">Choose a departure date after the arrival date.</div>';$('pprice').hidden=true;return}
+ const n=z-a;$('pprice').hidden=false;
+ $('pav').innerHTML=!loaded?'<div class="av no">Availability shows once your bookings are loaded.</div>':['A06','A04'].map(c=>{const why=shut(c,a,z),ok=free(c,a,z)&&!why;let s='';if(ok){const p=live().filter(b=>b.cot===c&&b.out===a)[0],q=live().filter(b=>b.cot===c&&b.in===z)[0];s=[p&&'same-day turnover on arrival',q&&'same-day turnover on departure'].filter(Boolean).join(', ')}
+  else{const B=live().filter(b=>b.cot===c&&b.in<z&&b.out>a).map(b=>`${esc(b.name)} ${dm(b.in)} – ${dm(b.out)}`);let d=a;while(d<a+400&&(!free(c,d,d+n)||shut(c,d,d+n)))d++;s=[...B,why].filter(Boolean).join('; ')+`. First free ${pl(n,'night')}: ${dmy(d)}`}
+  return`<div class="av ${ok?'':'no'}"><b>${NAME[c]} ${c} is ${ok?'free':'taken'}</b>${s?`<div class="sm">${s}</div>`:''}</div>`}).join('');
+ const Q=['A06','A04'].map(c=>[c,quote(c,a,z,Number($('pg').value),Number($('pp').value))]),same=JSON.stringify(Q[0][1])===JSON.stringify(Q[1][1]);
+ $('pprice').innerHTML=(same?[['',Q[0][1]]]:Q).map(([c,q],i)=>{const head=c?NAME[c]+' '+c:pl(n,'night')+', '+dm(a)+' – '+dm(z);if(!q)return`<h3>${head}</h3><p class="dim">Beds24 has no rate for some of these nights.</p>`;
+ const cnt={};q.nights.forEach(s=>cnt[s]=(cnt[s]||0)+1);
+ return`<h3${i?' style="margin-top:20px"':''}>${head}</h3><p class="dim sm" style="margin:2px 0 10px">${Object.entries(cnt).map(([s,k])=>`${pl(k,'night')} at ${eur(s)}`).join(', ')} · ${q.off?q.off+'% off the 1-night rate':'1-night rate'}${q.ex?` · extra guests ${eur(q.ex)}`:''}${q.pet?` · pets ${eur(q.pet)}`:''}</p>
+ <div class="pr"><span class="h">Total for the guest</span><span class="h">Flexible</span><span class="h">Non-refund.</span>${q.rows.map(r=>`<span>${r[0]}</span><span class="v">${eur(r[1])}</span><span class="v">${r[2]==null?'–':eur(r[2])}</span>`).join('')}</div>`}).join('')+`<p class="dim sm" style="margin-top:10px">Nightly rates live from Beds24; the channel totals are worked out here. Airbnb includes ${eur(rules.clean)} cleaning.</p>`}
+function drawRules(){$('rules').innerHTML=Object.keys(RL).map(k=>`<label>${RL[k]}<input id="r-${k}" type="number" step="any" min="0" inputmode="decimal" value="${esc(rules[k])}"></label>`).join('');}
+const readRules=()=>Object.fromEntries(Object.keys(RL).map(k=>[k,parseFloat($('r-'+k).value)]));
+
+function draw(){drawNow();({today:drawToday,ahead:drawAhead,list:drawList,price:drawPrice})[view]();if(cur&&$('dlg').open)drawDetail()}
+function go(v,push=true){view=v;for(const s of['today','ahead','list','price'])$('v-'+s).hidden=s!==v;$('now').hidden=v!=='today';document.querySelectorAll('nav button').forEach(b=>b.dataset.v===v?b.setAttribute('aria-current','page'):b.removeAttribute('aria-current'));if(push&&location.hash!=='#'+v)location.hash=v;draw();scrollTo(0,0)}
+
+const CK=[['c_park','Plate registered with the park'],['c_beds','Beds made up as asked'],['c_clean','Cottage cleaned'],['petpaid','Pet fee received']];
+function drawDetail(){const b=all().find(x=>x.id===cur);if(!b){$('dlg').close();return}$('dt').textContent=b.name;
+ const L=[['Booking numbers',['Beds24 '+b.id,b.chref&&b.channel+' '+b.chref].filter(Boolean).join(', ')],['Language',b.lang],['Guests',b.n&&(b.kids?pl(b.n-b.kids,'adult')+', '+b.kids+(b.kids===1?' child':' children'):b.n)],['From',[b.city,b.country2].filter(Boolean).join(', ')],['Phone',b.phone],['Email',b.email],['Travel cot',b.crib],['Check-out',b.dep||'Standard time'],['Total',b.total!=null&&b.total>0?eur(b.total)+(b.commission?` (commission ${eur(b.commission)})`:''):''],['Guest wrote on the form',b.formnote],['Your note',b.note]].filter(r=>r[1]);
+ $('dbody').innerHTML=`<div class="r" style="display:flex;justify-content:space-between;gap:10px"><div><b>${dmy(b.in)} – ${dmy(b.out)}</b><div class="dim">${pl(b.out-b.in,'night')} · ${guests(b)}${b.channel?' · '+esc(b.channel):''}</div></div><span class="tag ${b.cot}" style="align-self:start">${NAME[b.cot]}</span></div>${b.x?'<p class="miss">Cancelled</p>':''}
+ ${b.channel==='Blocked'?'':fields(b)}<div class="acts">${role!=="owner"||b.channel==="Blocked"?"":'<button class="btn p" id="dedit" type="button">Edit details</button>'}${role==="owner"&&b.plate?'<button class="btn" id="dpark" type="button">Copy for the park</button>':''}${b.phone?'<button class="btn" id="dphone" type="button">Copy phone</button>':''}</div><p id="dmsg" class="sm" role="status"></p>
+ ${b.channel==='Blocked'||b.x?'':CK.filter(c=>(c[0]!=='petpaid'||Number(b.pets))&&(role==='owner'||c[0]==='c_beds'||c[0]==='c_clean')).map(([k,l])=>`<label class="ck"><input type="checkbox" data-ck="${k}" ${b[k]?'checked':''}>${l}</label>`).join('')}
+ <div class="f" style="margin-top:14px">${L.map(r=>`<div><small>${r[0]}</small>${esc(r[1])}</div>`).join('')}</div>${b.text?`<details><summary>Notes and messages in Beds24</summary><pre>${esc(b.text)}</pre></details>`:''}`}
+const open=id=>{cur=id;drawDetail();if(!$('dlg').open)$('dlg').showModal();$('dlg').scrollTop=0};
+async function api(path,body){const r=await fetch('/desk/api/'+path,{cache:'no-store',redirect:'manual',credentials:'same-origin',...(body?{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify(body)}:{})});
+ if(r.type==='opaqueredirect'||r.status===401)throw{code:'signin'};const j=await r.json().catch(()=>({}));if(!r.ok)throw{code:j.error||'server'};return j}
+async function saveOv(id,patch){const i=cal.findIndex(b=>b.id===id),old=cal[i];cal[i]={...old,...patch};draw();try{await api('save',{id,patch})}catch(e){const k=cal.findIndex(b=>b.id===id);if(k>=0)cal[k]=old;draw();throw e}}
+const NOSAVE='Not saved. Check your connection and try again.',why=e=>e?.code==='signin'?'Not saved. Your sign-in has ended: close this and tap Sign in.':NOSAVE;
+
+const EF=['plate','country','beds','pets','crib','arr','dep','phone','note'];
+function openEdit(id){edit=id;const b=all().find(x=>x.id===id);$('et').textContent='Edit '+b.name;$('emsg').textContent='';for(const k of EF)$('e-'+k).value=b[k]??'';$('ed').showModal();$('ed').scrollTop=0}
+$('ef').onsubmit=async e=>{e.preventDefault();const b=all().find(x=>x.id===edit)||{},p={};for(const k of EF){let v=$('e-'+k).value.trim();if(k==='plate')v=v.toUpperCase();if(v!==String(b[k]??''))p[k]=v}
+ try{if(Object.keys(p).length)await saveOv(edit,p);$('ed').close()}catch(x){$('emsg').textContent=why(x)}};
+
+document.addEventListener('click',async e=>{const c=e.target.closest('button');if(!c)return;
+ if(c.dataset.v)go(c.dataset.v);else if(c.dataset.id)open(c.dataset.id);
+ else if(c.dataset.day&&role==='owner'){const d=Number(c.dataset.day);$('pin').value=str(d);$('pout').value=str(d+3);go('price')}
+ else if(c.id==='dedit')openEdit(cur);
+ else if(c.id==='dpark'||c.id==='dphone'){const b=all().find(x=>x.id===cur),t=c.id==='dphone'?b.phone:`Kenteken: ${b.plate}${b.country?' ('+b.country+')':''}\nHuisje: ${b.cot}\nAankomst: ${fmt(b.in,{day:'2-digit',month:'2-digit',year:'numeric'})}\nVertrek: ${fmt(b.out,{day:'2-digit',month:'2-digit',year:'numeric'})}\nNaam: ${b.name}`;
+  try{await navigator.clipboard.writeText(t);$('dmsg').textContent='Copied.'}catch(x){$('dmsg').textContent=t}}});
+$('dbody').onchange=async e=>{const k=e.target.dataset.ck;if(!k)return;try{await saveOv(cur,{[k]:e.target.checked})}catch(x){$('dmsg').textContent=why(x)}};
+$('dx').onclick=()=>$('dlg').close();$('ex').onclick=()=>$('ed').close();$('dlg').onclose=()=>{if(!$('ed').open)cur=null};
+$('more').onclick=()=>{span=span===14?60:14;drawToday()};$('jump').onclick=()=>$('tl').scrollTo({left:0,behavior:'smooth'});
+for(const i of['q','fc','fs'])$(i).oninput=drawList;for(const i of['pg','pp','pout'])$(i).onchange=drawPrice;
+let pv='';$('pin').onfocus=()=>pv=$('pin').value;$('pin').onchange=()=>{if($('pin').value){const n=pv&&$('pout').value?num($('pout').value)-num(pv):3;if(!$('pout').value||$('pout').value<=$('pin').value)$('pout').value=str(num($('pin').value)+Math.max(1,n));pv=$('pin').value}drawPrice()};
+$('savep').onclick=async()=>{const n=readRules();if(Object.values(n).some(v=>!isFinite(v)||v<0)){$('pmsg').textContent='Fill in every field with a number.';return}try{await api('rules',n);rules=n;drawPrice();$('pmsg').textContent='Saved.'}catch(x){$('pmsg').textContent=why(x)}};
+
+function status(m){$('sync').textContent=m}
+const okTxt=()=>`${pl(stays().filter(b=>b.out>=today()).length,'upcoming stay')} · ${stale?'Beds24 is not answering, showing the copy of':'live from Beds24,'} ${new Date(stamp).toLocaleString('en-GB',{weekday:'short',hour:'2-digit',minute:'2-digit'})}`;
+const ERR={signin:'Sign in to see your bookings.',setup:'The app is not set up yet: the Beds24 key or the storage is missing in Cloudflare.',beds24:'Beds24 did not answer. Tap Refresh to try again.'};
+let busy=false;
+async function load(){if(busy)return;busy=true;if(!loaded)status('Loading your bookings…');
+ try{const d=await api('data');role=d.role;stale=d.stale;stamp=d.at;days=d.days||days;if(d.rules&&!$('rules').contains(document.activeElement)){rules={...RULES,...d.rules};drawRules()}
+  cal=d.bookings.map(parse);loaded=true;$('signin').hidden=true;document.body.classList.toggle('helper',role!=='owner');if(role!=='owner'&&view==='price')go('today');status(okTxt());draw()}
+ catch(e){$('signin').hidden=e?.code!=='signin';if(e?.code==='signin'){cal=[];days={A06:[],A04:[]};loaded=false;$('dlg').close();$('ed').close()}status((ERR[e?.code]||(navigator.onLine?'Something went wrong. Tap Refresh to try again.':'You are offline.'))+(loaded?' Showing the last copy.':''));draw()}
+ busy=false}
+$('reload').onclick=load;
+{const t=today();$('pin').value=str(t+7);$('pout').value=str(t+10);drawRules();const V=['today','ahead','list','price'],h=location.hash.slice(1);go(V.includes(h)?h:'today',false);
+ addEventListener('hashchange',()=>{const h=location.hash.slice(1);if(h!==view&&V.includes(h))go(h,false)});
+ load();setInterval(()=>{if(!document.hidden)load()},3e5);document.addEventListener('visibilitychange',()=>{if(!document.hidden&&Date.now()-stamp>6e4)load()});
+ navigator.serviceWorker?.register('/desk/sw.js').catch(()=>{})}
+}
+</script><!--ver--><p class="site-ver" style="margin:0;padding:10px 16px 18px;text-align:center;font:12px/1.4 system-ui,sans-serif;letter-spacing:.04em;opacity:.5">v2026.12.22.1</p><!--/ver-->
+</body></html>
