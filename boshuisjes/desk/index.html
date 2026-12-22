@@ -25,7 +25,8 @@ button,input,select,textarea{font:inherit;color:inherit}button{cursor:pointer}
 header{background:var(--forest);color:#f5f0e8;padding:14px 0 18px}
 .top{display:flex;align-items:center;gap:8px}.top h1{font-size:20px;font-weight:600;flex:1}
 .top button{background:none;border:1px solid #f5f0e855;color:inherit;border-radius:10px;height:44px;padding:0 14px}
-#signin{display:inline-block;margin-top:12px;background:var(--gold);color:#1b261c;font-weight:600;padding:12px 22px;border-radius:12px;text-decoration:none}
+#signin{max-width:420px;margin-top:14px}#signin label{color:#d3dacd;margin-top:10px}#signin input{background:#f5f0e8;color:#1b261c;border:0;margin-top:4px}#signin button{width:100%;height:48px;margin-top:12px;border:0;border-radius:12px;background:var(--gold);color:#1b261c;font-weight:600}#signin #s-back{background:none;color:#d3dacd;font-weight:400;margin-top:4px}#s-msg{font-size:15px;margin-top:8px}
+#out{background:none;border:0;color:var(--dim);height:44px;margin-top:10px;padding:0;text-decoration:underline}
 #sync{font-size:14px;color:#cfd6c9;margin-top:2px}
 #now{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:14px}
 #now button{display:flex;flex-direction:column;justify-content:flex-start;text-align:left;border:0;border-radius:14px;padding:12px 14px;background:#2c3f2e;color:#f5f0e8;width:100%}
@@ -33,7 +34,7 @@ header{background:var(--forest);color:#f5f0e8;padding:14px 0 18px}
 #now i{font-style:normal;font-size:14px;color:var(--gold);font-weight:600}
 </style>
 <header><div class="w"><div class="top"><h1>Boshuisjes desk</h1><button id="reload" type="button">Refresh</button></div>
-<p id="sync" role="status">Loading your bookings…</p><p><a id="signin" href="/desk/api/login" hidden>Sign in</a></p><div id="now"></div></div></header>
+<p id="sync" role="status">Loading your bookings…</p><form id="signin" hidden novalidate><label for="s-mail">Email address</label><input id="s-mail" type="email" autocomplete="email" inputmode="email"><div id="s-two" hidden><label for="s-code">Code from the email</label><input id="s-code" autocomplete="one-time-code" autocapitalize="characters" spellcheck="false" placeholder="ABCD-2345"></div><button id="s-go">Send me a code</button><button id="s-back" type="button" hidden>Use another address or send a new code</button><p id="s-msg" role="status"></p></form><div id="now"></div></div></header>
 <style>
 main section{padding:20px 0}
 .day{margin:18px 0 8px;display:flex;gap:8px;align-items:baseline}.day:first-child{margin-top:12px}
@@ -88,6 +89,7 @@ details summary{cursor:pointer;padding:12px 0;font-weight:600;min-height:44px}
 <div id="pav"></div><div class="pc" id="pprice"></div>
 <details><summary>Edit discounts and extras</summary><p class="dim sm">The nightly rates come live from Beds24. These discounts and extras belong to this app: if you change them in Beds24, change them here too.</p>
 <div class="g" id="rules" style="margin:12px 0"></div><button class="btn p" id="savep" type="button">Save</button><p id="pmsg" class="sm" role="status" style="margin-top:8px"></p></details></section>
+<button id="out" type="button" hidden>Sign out on this phone</button>
 </main>
 <style>
 nav{position:fixed;inset:auto 0 0;background:var(--card);border-top:1px solid var(--line);display:grid;grid-template-columns:repeat(4,1fr);z-index:5;padding-bottom:6px}
@@ -230,18 +232,25 @@ $('savep').onclick=async()=>{const n=readRules();if(Object.values(n).some(v=>!is
 
 function status(m){$('sync').textContent=m}
 const okTxt=()=>`${pl(stays().filter(b=>b.out>=today()).length,'upcoming stay')} · ${stale?'Beds24 is not answering, showing the copy of':'live from Beds24,'} ${new Date(stamp).toLocaleString('en-GB',{weekday:'short',hour:'2-digit',minute:'2-digit'})}`;
-const ERR={signin:'Sign in to see your bookings.',setup:'The app is not set up yet: the Beds24 key or the storage is missing in Cloudflare.',beds24:'Beds24 did not answer. Tap Refresh to try again.'};
+const ERR={signin:'Sign in to see your bookings.',setup:'The app is not set up yet: a key, the storage or the list of addresses is missing in Cloudflare.',beds24:'Beds24 did not answer. Tap Refresh to try again.'};
 let busy=false;
 async function load(){if(busy)return;busy=true;if(!loaded)status('Loading your bookings…');
  try{const d=await api('data');role=d.role;stale=d.stale;stamp=d.at;days=d.days||days;if(d.rules&&!$('rules').contains(document.activeElement)){rules={...RULES,...d.rules};drawRules()}
-  cal=d.bookings.map(parse);loaded=true;$('signin').hidden=true;document.body.classList.toggle('helper',role!=='owner');if(role!=='owner'&&view==='price')go('today');status(okTxt());draw()}
- catch(e){$('signin').hidden=e?.code!=='signin';if(e?.code==='signin'){cal=[];days={A06:[],A04:[]};loaded=false;$('dlg').close();$('ed').close()}status((ERR[e?.code]||(navigator.onLine?'Something went wrong. Tap Refresh to try again.':'You are offline.'))+(loaded?' Showing the last copy.':''));draw()}
+  cal=d.bookings.map(parse);loaded=true;$('signin').hidden=true;$('out').hidden=false;document.body.classList.toggle('helper',role!=='owner');if(role!=='owner'&&view==='price')go('today');status(okTxt());draw()}
+ catch(e){$('signin').hidden=e?.code!=='signin';if(e?.code==='signin'){$('out').hidden=true;cal=[];days={A06:[],A04:[]};loaded=false;$('dlg').close();$('ed').close()}status((ERR[e?.code]||(navigator.onLine?'Something went wrong. Tap Refresh to try again.':'You are offline.'))+(loaded?' Showing the last copy.':''));draw()}
  busy=false}
 $('reload').onclick=load;
+const step=two=>{$('s-two').hidden=!two;$('s-mail').readOnly=two;$('s-back').hidden=!two;$('s-go').textContent=two?'Sign in':'Send me a code'};
+$('signin').onsubmit=async e=>{e.preventDefault();const email=$('s-mail').value.trim(),two=!$('s-two').hidden;if(!/^\S+@\S+\.\S+$/.test(email)){$('s-msg').textContent='Fill in your email address.';return}$('s-go').disabled=true;
+ try{if(!two){await api('code',{email});step(true);$('s-msg').textContent='If this address has access, a code arrives within a minute. Check spam too.';$('s-code').focus()}
+  else{await api('signin',{email,code:$('s-code').value});$('s-msg').textContent=$('s-code').value='';step(false);await load()}}
+ catch(x){$('s-msg').textContent=x?.code==='code'?'That code is not right, or it is older than 10 minutes.':x?.code==='setup'?ERR.setup:'That did not work. Check your connection and try again.'}$('s-go').disabled=false};
+$('s-back').onclick=()=>{step(false);$('s-msg').textContent=$('s-code').value=''};
+$('out').onclick=async()=>{try{await api('signout',{x:1})}catch(x){}load()};
 {const t=today();$('pin').value=str(t+7);$('pout').value=str(t+10);drawRules();const V=['today','ahead','list','price'],h=location.hash.slice(1);go(V.includes(h)?h:'today',false);
  addEventListener('hashchange',()=>{const h=location.hash.slice(1);if(h!==view&&V.includes(h))go(h,false)});
  load();setInterval(()=>{if(!document.hidden)load()},3e5);document.addEventListener('visibilitychange',()=>{if(!document.hidden&&Date.now()-stamp>6e4)load()});
  navigator.serviceWorker?.register('/desk/sw.js').catch(()=>{})}
 }
-</script><!--ver--><p class="site-ver" style="margin:0;padding:10px 16px 18px;text-align:center;font:12px/1.4 system-ui,sans-serif;letter-spacing:.04em;opacity:.5">v2026.12.22.1</p><!--/ver-->
+</script><!--ver--><p class="site-ver" style="margin:0;padding:10px 16px 18px;text-align:center;font:12px/1.4 system-ui,sans-serif;letter-spacing:.04em;opacity:.5">v2026.12.22.2</p><!--/ver-->
 </body></html>

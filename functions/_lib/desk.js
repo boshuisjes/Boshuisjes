@@ -1,38 +1,15 @@
 // Shared code for the Boshuisjes desk app. No secrets here: this repository is public.
-// Settings live in Cloudflare Pages: BEDS24_TOKEN (secret, read-only long life token), TEAM_DOMAIN, ACCESS_AUD,
+// Settings live in Cloudflare Pages: BEDS24_TOKEN (secret, read-only long life token), BREVO_KEY (secret),
 // OWNERS and HELPERS (comma-separated emails), and the KV binding DESK.
 const BEDS = 'https://api.beds24.com/v2';
 export const ROOMS = { 732286: 'A06', 732296: 'A04' };
 const DAY = 864e5;
 
-export const json = (body, status = 200) => new Response(JSON.stringify(body), { status, headers: {
+export const json = (body, status = 200, more = {}) => new Response(JSON.stringify(body), { status, headers: { ...more,
   'content-type': 'application/json; charset=utf-8', 'cache-control': 'no-store', 'x-robots-tag': 'noindex', 'x-content-type-options': 'nosniff' } });
 
 export const today = () => new Intl.DateTimeFormat('en-CA', { timeZone: 'Europe/Amsterdam' }).format(new Date());
 export const addDays = (d, n) => new Date(Date.parse(d + 'T00:00:00Z') + n * DAY).toISOString().slice(0, 10);
-
-// ---- who is asking: checks the signed token that Cloudflare Access adds
-const bytes = s => Uint8Array.from(atob(s.replace(/-/g, '+').replace(/_/g, '/')), c => c.charCodeAt(0));
-const part = s => JSON.parse(new TextDecoder().decode(bytes(s)));
-const list = s => String(s || '').toLowerCase().split(',').map(x => x.trim()).filter(Boolean);
-
-export async function whoIs(request, env) {
-  if (!env.TEAM_DOMAIN || !env.ACCESS_AUD) return null; // not set up: nobody gets in
-  const token = request.headers.get('cf-access-jwt-assertion');
-  if (!token) return null;
-  try {
-    const [h, p, s] = token.split('.'), head = part(h), body = part(p), team = env.TEAM_DOMAIN.replace(/\/$/, ''), now = Date.now() / 1000;
-    if (head.alg !== 'RS256' || body.iss !== team || ![].concat(body.aud).includes(env.ACCESS_AUD) || !(body.exp > now) || body.nbf > now + 60) return null;
-    const { keys } = await (await fetch(team + '/cdn-cgi/access/certs', { cf: { cacheTtl: 3600 } })).json();
-    const jwk = keys.find(k => k.kid === head.kid);
-    if (!jwk) return null;
-    const key = await crypto.subtle.importKey('jwk', jwk, { name: 'RSASSA-PKCS1-v1_5', hash: 'SHA-256' }, false, ['verify']);
-    if (!await crypto.subtle.verify('RSASSA-PKCS1-v1_5', key, bytes(s), new TextEncoder().encode(h + '.' + p))) return null;
-    const email = String(body.email || '').toLowerCase();
-    const role = list(env.OWNERS).includes(email) ? 'owner' : list(env.HELPERS).includes(email) ? 'helper' : null;
-    return email && role ? { email, role } : null;
-  } catch { return null; }
-}
 
 // ---- Beds24, read only
 async function beds(env, path, params) {
